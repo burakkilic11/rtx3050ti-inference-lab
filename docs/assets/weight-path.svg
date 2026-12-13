@@ -1,0 +1,60 @@
+<svg class="diagram" width="452" height="663.75" role="img" aria-labelledby="q35-weight-title q35-weight-desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 663.75">
+  <title id="q35-weight-title">From checkpoint to RTX 3050 Ti memory</title>
+  <desc id="q35-weight-desc">Marlin runs 114 NVFP4 projections with BF16 activations. The token embedding and 18 Conv1D modules store BF16 weights.</desc>
+  <style>
+    svg { font-family: system-ui, sans-serif; font-size: 17px; fill: #1d2a3d; }
+    .canvas { fill: #f8fafc; }
+    .group { fill: #f1f5f9; stroke: #bbc7d6; }
+    .node { fill: #fff; stroke: #bbc7d6; }
+    .gdn { fill: #def2ea; stroke: #7cae9b; }
+    .full { fill: #dcecfb; stroke: #85a8cb; }
+    .weight { fill: #ede8fa; stroke: #a99ace; }
+    .wire { fill: none; stroke: #44556c; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pulse { stroke-dasharray: 4 3; }
+    .rule { stroke: #bdc8d6; }
+    .heading { font-weight: 600; }
+    .text-small { font-size: 15.6px; }
+    .dim { fill: #42536b; }
+</style>
+  <rect class="canvas" x="0" y="0" width="452" height="663.75" rx="12" />
+  <defs>
+    <marker id="q35-weight-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="wire" d="M1 1L6.5 4 1 7" />
+    </marker>
+  </defs>
+  <rect class="node" x="2%" y="5" width="96%" height="72.5" rx="10" />
+  <rect class="group" x="2%" y="107.5" width="96%" height="551.25" rx="12" />
+  <line class="wire" x1="50%" y1="80" x2="50%" y2="103.75" marker-end="url(#q35-weight-arrow)" />
+  <rect class="dye weight" x="6%" y="177.5" width="88%" height="307.5" rx="9" />
+  <rect class="node" x="6%" y="500" width="88%" height="97.5" rx="9" />
+  <g text-anchor="middle">
+    <text class="heading" x="50%" y="33.75">/model · 1 safetensors shard</text>
+    <text class="text-small dim" x="50%" y="57.5">On-disk checkpoint · 2.40 GiB</text>
+    <text class="heading" x="50%" y="136.25">RTX 3050 Ti · Ampere / SM 8.6</text>
+    <text class="text-small dim" x="50%" y="158.75">GPU memory attributed to model load · 1.71 GiB</text>
+    <text class="text-small dim" x="50%" y="622.5">Some projections pad inputs or outputs</text>
+    <text class="text-small dim" x="50%" y="643.75">and slice outputs on each forward pass</text>
+  </g>
+  <g>
+    <text class="heading" x="10%" y="203.75">Marlin · W4A16</text>
+    <text class="text-small heading" x="90%" y="203.75" text-anchor="end">114 modules</text>
+    <text class="text-small" x="10%" y="226.25">NVFP4 weights + BF16 activations</text>
+    <text class="text-small dim" x="10%" y="247.5">FP8 scale per 16 weights · FP32 global scale</text>
+    <text class="text-small dim" x="10%" y="271.25">Repacked for Marlin during model load</text>
+    <text class="text-small dim" x="10%" y="292.5">Marlin unpacks weights during computation</text>
+    <line class="rule" x1="10%" y1="308.75" x2="90%" y2="308.75" />
+    <text class="text-small heading" x="10%" y="335">GDN projections</text>
+    <text class="text-small" x="90%" y="335" text-anchor="end">18 × 3 = 54</text>
+    <text class="text-small dim" x="10%" y="356.25">in_proj_qkvz · in_proj_ba · out_proj</text>
+    <text class="text-small heading" x="10%" y="388.75">Full attention</text>
+    <text class="text-small" x="90%" y="388.75" text-anchor="end">6 × 2 = 12</text>
+    <text class="text-small dim" x="10%" y="410">qkv_proj · o_proj</text>
+    <text class="text-small heading" x="10%" y="442.5">SwiGLU MLP</text>
+    <text class="text-small" x="90%" y="442.5" text-anchor="end">24 × 2 = 48</text>
+    <text class="text-small dim" x="10%" y="463.75">gate_up_proj · down_proj</text>
+    <text class="heading" x="10%" y="528.75">BF16 weights</text>
+    <text class="text-small heading" x="90%" y="528.75" text-anchor="end">19 modules*</text>
+    <text class="text-small" x="10%" y="555">1 embedding + 18 GDN Conv1D</text>
+    <text class="text-small dim" x="10%" y="578.75">* Listed in the backend table</text>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+/runs/
+/models/
+*.safetensors
+*.gguf
+*.log
+.env
+.env.*

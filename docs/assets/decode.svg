@@ -1,0 +1,70 @@
+<svg class="diagram" width="452" height="568.75" role="img" aria-labelledby="q35-flow-title q35-flow-desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 91.25 452 568.75">
+  <title id="q35-flow-title">Decode on the RTX 3050 Ti</title>
+  <desc id="q35-flow-desc">Decode consumes the previous output, uses and updates both forms of state, and feeds the selected token back when generation continues.</desc>
+  <style>
+    svg { font-family: system-ui, sans-serif; font-size: 17px; fill: #1d2a3d; }
+    .canvas { fill: #f8fafc; }
+    .group { fill: #f1f5f9; stroke: #bbc7d6; }
+    .node { fill: #fff; stroke: #bbc7d6; }
+    .gdn { fill: #def2ea; stroke: #7cae9b; }
+    .full { fill: #dcecfb; stroke: #85a8cb; }
+    .weight { fill: #ede8fa; stroke: #a99ace; }
+    .wire { fill: none; stroke: #44556c; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pulse { stroke-dasharray: 4 3; }
+    .rule { stroke: #bdc8d6; }
+    .heading { font-weight: 600; }
+    .text-small { font-size: 15.6px; }
+    .dim { fill: #42536b; }
+</style>
+  <rect class="canvas" x="0" y="91.25" width="452" height="568.75" rx="12" />
+  <defs>
+    <marker id="q35-flow-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="wire" d="M1 1L6.5 4 1 7" />
+    </marker>
+  </defs>
+  <rect class="node" x="2%" y="120" width="90%" height="62.5" rx="9" />
+  <rect class="group" x="2%" y="211.25" width="90%" height="265" rx="12" />
+  <rect class="dye gdn" x="5%" y="281.25" width="40%" height="62.5" rx="8" />
+  <rect class="dye full" x="49%" y="281.25" width="40%" height="62.5" rx="8" />
+  <rect class="dye gdn" x="5%" y="378.75" width="40%" height="60" rx="8" />
+  <rect class="dye full" x="49%" y="378.75" width="40%" height="60" rx="8" />
+  <rect class="node" x="2%" y="512.5" width="90%" height="62.5" rx="9" />
+  <rect class="node" x="2%" y="606.25" width="90%" height="46.25" rx="9" />
+  <g class="wire" marker-end="url(#q35-flow-arrow)">
+    <line x1="47%" y1="185" x2="47%" y2="207.5" />
+    <line x1="47%" y1="478.75" x2="47%" y2="508.75" />
+    <line x1="47%" y1="577.5" x2="47%" y2="602.5" />
+  </g>
+  <g class="wire" marker-end="url(#q35-flow-arrow)">
+    <line x1="23%" y1="376.25" x2="23%" y2="347.5" />
+    <line x1="27%" y1="346.25" x2="27%" y2="375" />
+    <line x1="67%" y1="376.25" x2="67%" y2="347.5" />
+    <line x1="71%" y1="346.25" x2="71%" y2="375" />
+  </g>
+  <g class="wire pulse">
+    <line x1="92.5%" y1="545" x2="98%" y2="545" />
+    <line x1="98%" y1="545" x2="98%" y2="151.25" />
+    <line x1="98%" y1="151.25" x2="93%" y2="151.25" marker-end="url(#q35-flow-arrow)" />
+  </g>
+  <g text-anchor="middle">
+    <g>
+      <text class="heading" x="47%" y="145">Decode · previous output token</text>
+      <text class="text-small dim" x="47%" y="166.25">The first decode input comes from prefill</text>
+    </g>
+    <text class="heading" x="47%" y="238.75">GPU · embedding → 24 decoder blocks</text>
+    <text class="text-small dim" x="47%" y="260">Marlin · attention and MLP projections</text>
+    <text class="heading" x="25%" y="307.5">18 GDN</text>
+    <text class="text-small" x="25%" y="328.75">Recurrent update</text>
+    <text class="heading" x="69%" y="307.5">6 full attention</text>
+    <text class="text-small" x="69%" y="328.75">FlashAttention 2</text>
+    <text class="heading" x="25%" y="403.75">GDN state</text>
+    <text class="text-small dim" x="25%" y="425">Conv1D + delta</text>
+    <text class="heading" x="69%" y="403.75">KV cache</text>
+    <text class="text-small dim" x="69%" y="425">K/V tensors</text>
+    <text class="text-small dim" x="47%" y="467.5">512 MiB cache pool · 576 tokens/block</text>
+    <text class="text-small dim" x="89%" y="498.75" text-anchor="end">If generation continues</text>
+    <text class="heading" x="47%" y="538.75">Final RMSNorm → LM head → token selection</text>
+    <text class="text-small dim" x="47%" y="560">Top-k / top-p sampling · FlashInfer</text>
+    <text class="heading" x="47%" y="635">Detokenizer → API response</text>
+  </g>
+</svg>

@@ -1,0 +1,114 @@
+<svg class="diagram" width="452" height="663.75" role="img" aria-labelledby="q35-arch-title q35-arch-desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 663.75">
+  <title id="q35-arch-title">Qwen3.5-2B text decoder</title>
+  <desc id="q35-arch-desc">The 24 decoder layers repeat three GDN layers followed by one full-attention layer six times. Each layer also has a SwiGLU MLP.</desc>
+  <style>
+    svg { font-family: system-ui, sans-serif; font-size: 17px; fill: #1d2a3d; }
+    .canvas { fill: #f8fafc; }
+    .group { fill: #f1f5f9; stroke: #bbc7d6; }
+    .node { fill: #fff; stroke: #bbc7d6; }
+    .gdn { fill: #def2ea; stroke: #7cae9b; }
+    .full { fill: #dcecfb; stroke: #85a8cb; }
+    .weight { fill: #ede8fa; stroke: #a99ace; }
+    .wire { fill: none; stroke: #44556c; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pulse { stroke-dasharray: 4 3; }
+    .rule { stroke: #bdc8d6; }
+    .heading { font-weight: 600; }
+    .text-small { font-size: 15.6px; }
+    .dim { fill: #42536b; }
+</style>
+  <rect class="canvas" x="0" y="0" width="452" height="663.75" rx="12" />
+  <defs>
+    <marker id="q35-arch-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" markerUnits="userSpaceOnUse" orient="auto">
+      <path class="wire" d="M1 1L6.5 4 1 7" />
+    </marker>
+  </defs>
+  <rect class="node" x="2%" y="5" width="96%" height="72.5" rx="10" />
+  <rect class="group" x="2%" y="107.5" width="96%" height="460" rx="12" />
+  <rect class="node" x="2%" y="596.25" width="96%" height="62.5" rx="10" />
+  <g class="wire" marker-end="url(#q35-arch-arrow)">
+    <line x1="50%" y1="80" x2="50%" y2="103.75" />
+    <line x1="50%" y1="570" x2="50%" y2="592.5" />
+  </g>
+  <g text-anchor="middle">
+    <text class="heading" x="50%" y="33.75">Token embedding · BF16</text>
+    <text class="text-small dim" x="50%" y="57.5">248,320 tokens × 2,048 dimensions</text>
+    <text class="heading" x="50%" y="135">24 decoder blocks · text path</text>
+    <text class="text-small dim" x="50%" y="157.5">3 GDN → 1 full attention · repeated 6 times</text>
+    <text class="heading" x="50%" y="622.5">Final RMSNorm → LM head</text>
+    <text class="text-small dim" x="50%" y="643.75">BF16 weight tied to embeddings · logits</text>
+  </g>
+  <g text-anchor="middle" class="text-small">
+    <g>
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">0</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">1</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">2</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">3</text>
+    </g>
+    <g transform="translate(0 36.25)">
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">4</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">5</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">6</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">7</text>
+    </g>
+    <g transform="translate(0 72.5)">
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">8</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">9</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">10</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">11</text>
+    </g>
+    <g transform="translate(0 108.75)">
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">12</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">13</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">14</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">15</text>
+    </g>
+    <g transform="translate(0 145)">
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">16</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">17</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">18</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">19</text>
+    </g>
+    <g transform="translate(0 181.25)">
+      <rect class="dye gdn" x="6%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="16%" y="192.5">20</text>
+      <rect class="dye gdn" x="29%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="39%" y="192.5">21</text>
+      <rect class="dye gdn" x="52%" y="172.5" width="20%" height="30" rx="5" />
+      <text x="62%" y="192.5">22</text>
+      <rect class="dye full" x="75%" y="172.5" width="19%" height="30" rx="5" />
+      <text x="84.5%" y="192.5">23</text>
+    </g>
+    <rect class="dye gdn" x="6%" y="400" width="11" height="13.75" rx="2" />
+    <text x="12%" y="411.25" text-anchor="start">18 GDN · linear</text>
+    <rect class="dye full" x="53%" y="400" width="11" height="13.75" rx="2" />
+    <text x="59%" y="411.25" text-anchor="start">6 full · GQA</text>
+    <text class="dim" x="12%" y="433.75" text-anchor="start">16 QK / 16 V · 128</text>
+    <text class="dim" x="59%" y="433.75" text-anchor="start">8 Q / 2 KV · 256</text>
+    <text class="dim" x="12%" y="456.25" text-anchor="start">Causal Conv1D · k=4</text>
+    <text class="dim" x="59%" y="456.25" text-anchor="start">RoPE · 64 dimensions</text>
+    <line class="rule" x1="6%" y1="472.5" x2="94%" y2="472.5" />
+    <text x="50%" y="497.5">RMSNorm → attention → residual add</text>
+    <text x="50%" y="522.5">RMSNorm → SwiGLU MLP → residual add</text>
+    <text class="dim" x="50%" y="547.5">Hidden size 2,048 · MLP 2,048 → 6,144 → 2,048</text>
+  </g>
+</svg>
