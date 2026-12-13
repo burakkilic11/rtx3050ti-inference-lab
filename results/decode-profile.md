@@ -34,7 +34,7 @@ The initial profile recorded 24 single-token decode steps from a 256-input-token
 
 Both tables show selected operations. The `aten::mm` row and its `gemv2T_kernel_val` child describe the same matrix-vector multiply, so each table counts the kernel once. The `execute_context_0(0)_generation_1(1)` range aggregates model work and is also left out of the kernel tables. Shares for grouped rows are sums of the profiler's rounded percentages.
 
-The LM head turns one 2,048-element hidden state into scores for 248,320 possible tokens. The profile shows one BF16 GEMV per step, consistent with the model's output projection. Recording tensor shapes would confirm the attribution. GPU hardware counters would show how much data the kernel reads from VRAM. [Checkpoint configuration](https://huggingface.co/AxionML/Qwen3.5-2B-NVFP4/blob/main/config.json) · [vLLM output projection](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/model_executor/models/qwen3_5.py)
+The LM head turns one 2,048-element hidden state into scores for 248,320 possible tokens. The profile shows one BF16 GEMV per step, consistent with the model's output projection. The [isolated hardware-counter test](lm-head-counters.md) ran the matching kernel with the checkpoint's BF16 weights and measured its VRAM traffic. [Checkpoint configuration](https://huggingface.co/AxionML/Qwen3.5-2B-NVFP4/blob/main/config.json) · [vLLM output projection](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/model_executor/models/qwen3_5.py)
 
 The FlashAttention rows cover the two attention kernels shown in each trace. Their linear projections are counted in the Marlin rows.
 

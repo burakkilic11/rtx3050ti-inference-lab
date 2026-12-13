@@ -54,3 +54,5 @@ The text decoder has 24 layers. Each group of four contains three Gated DeltaNet
 ## Decode profiling
 
 In the 512-output-token experiment, an early and a late decode profile both attributed **about 94% of self CUDA time** to the BF16 output projection and the Marlin projections. Mean TPOT was **11.20 ms** with profiling disabled. See the [early and late kernel timings](results/decode-profile.md#512-output-token-profile) and the [128-versus-512 benchmark](results/benchmarks.md#extended-cuda-graph-baseline).
+
+An isolated LM head test with the checkpoint's BF16 weights measured **187.78 GB/s of DRAM reads** and **98.04% of the sustained DRAM peak** reported by Nsight Compute. See the [three hardware-counter measurements](results/lm-head-counters.md).
