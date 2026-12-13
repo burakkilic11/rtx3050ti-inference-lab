@@ -53,4 +53,4 @@ The text decoder has 24 layers. Each group of four contains three Gated DeltaNet
 
 ## Decode profiling
 
-A 24-step CUDA Graph profile puts the BF16 matrix-vector multiply associated with the LM head at **5.451 ms per decode step** and the Marlin projections at **5.029 ms per step**. Together they account for about **95% of the measured self CUDA time**. The [decode profile](results/decode-profile.md) lists the recorded kernels, how to reproduce the run, and how the timings were attributed.
+In the 512-output-token experiment, an early and a late decode profile both attributed **about 94% of self CUDA time** to the BF16 output projection and the Marlin projections. Mean TPOT was **11.20 ms** with profiling disabled. See the [early and late kernel timings](results/decode-profile.md#512-output-token-profile) and the [128-versus-512 benchmark](results/benchmarks.md#extended-cuda-graph-baseline).

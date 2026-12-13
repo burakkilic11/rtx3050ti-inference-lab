@@ -24,19 +24,21 @@ The graph run came first. Its startup log reported `enforce_eager=False`, `Compi
 
 ## Extended CUDA Graph baseline
 
-This follow-up used the CUDA Graph preset with profiling disabled, 20 measured requests, three warmups, and the same seed, token lengths, and concurrency limit as the matched runs. Use this baseline when comparing future single-request optimizations. See the [separate decode profile](decode-profile.md) for GPU kernel timings.
+Both follow-ups used the CUDA Graph preset with profiling disabled, 20 measured requests, three warmups, random seed 0, 256 input tokens per request, and one active request. The benchmark set `--random-output-len` to 128 or 512 and used `--ignore-eos` in both runs. See the [separate decode profile](decode-profile.md) for GPU kernel timings.
 
-| Metric | CUDA Graph preset |
-| --- | ---: |
-| Successful requests | 20 |
-| Failed requests | 0 |
-| Configured request concurrency | 1 |
-| Total input tokens | 5,120 |
-| Total output tokens | 2,560 |
-| Benchmark duration | 29.69 s |
-| Output token throughput | 86.21 tok/s |
-| Mean TTFT | 67.10 ms |
-| Mean TPOT | 11.16 ms |
+| Metric | 128 output tokens per request | 512 output tokens per request |
+| --- | ---: | ---: |
+| Successful requests | 20 | 20 |
+| Failed requests | 0 | 0 |
+| Configured request concurrency | 1 | 1 |
+| Total input tokens | 5,120 | 5,120 |
+| Total output tokens | 2,560 | 10,240 |
+| Benchmark duration | 29.69 s | 116.25 s |
+| Output token throughput | 86.21 tok/s | 88.09 tok/s |
+| Mean TTFT | 67.10 ms | 86.97 ms |
+| Mean TPOT | 11.16 ms | 11.20 ms |
+
+Mean TPOT stayed within 0.04 ms across these two runs. The 512-token workload spreads the first-token cost over more output tokens, so benchmark throughput can improve while post-first-token latency stays similar. Each column reports one benchmark run.
 
 ## Historical eager run
 
