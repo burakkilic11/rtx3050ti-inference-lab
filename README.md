@@ -50,3 +50,7 @@ Both server modes use the same checkpoint, BF16 compute dtype, a 512 MiB cache b
 ## Model and kernels
 
 The text decoder has 24 layers. Each group of four contains three Gated DeltaNet layers and one full-attention layer. This run used Marlin W4A16 for 114 projections, Triton/FLA for GDN prefill, FlashAttention 2 for full attention, and FlashInfer for top-k/top-p sampling. See the [architecture and inference diagrams](docs/architecture.md).
+
+## Decode profiling
+
+A 24-step CUDA Graph profile puts the BF16 matrix-vector multiply associated with the LM head at **5.451 ms per decode step** and the Marlin projections at **5.029 ms per step**. Together they account for about **95% of the measured self CUDA time**. The [decode profile](results/decode-profile.md) lists the recorded kernels, how to reproduce the run, and how the timings were attributed.

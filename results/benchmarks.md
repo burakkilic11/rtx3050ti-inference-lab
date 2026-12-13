@@ -22,6 +22,22 @@ In this sample, output throughput was **2.11×** as high with the CUDA Graph pre
 
 The graph run came first. Its startup log reported `enforce_eager=False`, `CompilationMode.NONE`, `FULL_AND_PIECEWISE`, and successful graph capture in about 1 second using 0.01 GiB. The eager rerun logged `enforce_eager=True`, `CompilationMode.NONE`, and CUDA Graph mode `NONE`. vLLM also toggled kernel JIT warmup with the preset. The benchmark measures the preset change as a whole. Per-request graph replay would require runtime instrumentation to confirm.
 
+## Extended CUDA Graph baseline
+
+This follow-up used the CUDA Graph preset with profiling disabled, 20 measured requests, three warmups, and the same seed, token lengths, and concurrency limit as the matched runs. Use this baseline when comparing future single-request optimizations. See the [separate decode profile](decode-profile.md) for GPU kernel timings.
+
+| Metric | CUDA Graph preset |
+| --- | ---: |
+| Successful requests | 20 |
+| Failed requests | 0 |
+| Configured request concurrency | 1 |
+| Total input tokens | 5,120 |
+| Total output tokens | 2,560 |
+| Benchmark duration | 29.69 s |
+| Output token throughput | 86.21 tok/s |
+| Mean TTFT | 67.10 ms |
+| Mean TPOT | 11.16 ms |
+
 ## Historical eager run
 
 An earlier, exploratory eager measurement using a different benchmark script recorded 8 successful requests, 1,178 input tokens, 1,024 output tokens, 41.05 output tok/s, 82.54 ms mean TTFT, and 23.90 ms mean TPOT. The matched comparison uses the eager rerun above.
